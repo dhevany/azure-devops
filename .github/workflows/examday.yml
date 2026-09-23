@@ -1,1 +1,15 @@
+name: examday
 
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  run-exam-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Exam Day Script
+        run: |
+          echo DevOps Exam Day
+          echo GitHub Actions is working successfully!
