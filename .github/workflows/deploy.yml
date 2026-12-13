@@ -14,12 +14,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
-    env:
-      ARM_CLIENT_ID: ${{ '0db8d34a-3081-4a39-b338-03667ea1f923' }}
-      ARM_TENANT_ID: ${{ '56c71ca3-ea82-49b4-ac2d-aa21a1b66c56 ' }}
-      ARM_SUBSCRIPTION_ID: ${{ '161dbc78-de76-4418-ab41-2ac7605e1427' }}
-      ARM_USE_OIDC: "true"
-      ARM_USE_AZUREAD: "true"
 
     steps:
       - name: Code Checkout
