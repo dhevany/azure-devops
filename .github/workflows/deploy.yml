@@ -1,4 +1,3 @@
-
 name: Azure Terraform Deployment Resource Group
 
 on:
@@ -19,13 +18,25 @@ jobs:
       ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
       ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
-      ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
-      ARM_USE_OIDC: "True"
-      ARM_USE_AZUREAD: "True"
+      ARM_USE_OIDC: "true"
 
     steps:
       - name: Code Checkout
         uses: actions/checkout@v4
+
+      - name: Azure CLI Login with OpenID Connect
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.ARM_CLIENT_ID }}
+          tenant-id: ${{ secrets.ARM_TENANT_ID }}
+          subscription-id: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure CLI Login
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az account show
 
       - name: Set Up Terraform
         uses: hashicorp/setup-terraform@v3
